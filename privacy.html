@@ -24,15 +24,15 @@
 
       <h2>Camera, Photos, And AI Animal Identification</h2>
 
-      <p>FaunaNote asks for camera access so you can photograph an animal and create a local collectible species card. You can also choose one existing photo with your device's photo picker, without granting access to your entire photo library or enabling the camera. FaunaNote creates a resized copy for identification and does not modify or delete the original in your photo library. When you take or choose a photo for AI identification, FaunaNote sends that photo through a FaunaNote service hosted by Vercel to the Google Gemini API.</p>
+      <p>FaunaNote asks for camera access so you can photograph an animal and create a local collectible species card. You can also choose one existing photo with your device's photo picker, without granting access to your entire photo library or enabling the camera. FaunaNote creates a resized copy for identification and does not modify or delete the original in your photo library. When you take or choose a photo for AI identification, FaunaNote sends that photo through a FaunaNote service hosted by Vercel to Google Vertex AI.</p>
 
       <p>The photo is used to decide whether it shows an animal and, if so, return a likely common name, scientific name when reliable, animal group, confidence, and candidate matches. Results can be wrong and are not professional wildlife, veterinary, safety, conservation, or taxonomic advice. FaunaNote does not use submitted photos for advertising or tracking and does not train its own model with them.</p>
 
-      <p>FaunaNote does not intentionally create a permanent server-side photo library or write classifier photos to an application database. Vercel processes the HTTPS request and Google processes the image through the Google Gemini API (Paid Services) for the AI result. Under Google's Gemini API Paid Services terms, Google states that prompts, images, and responses are not used to train or fine-tune AI models, and documents that prompts and responses may be logged for up to 55 days solely for abuse monitoring, safety, security, and legal or regulatory compliance (with isolated access for authorized human review only when flagged by automated safety filters, and never repurposed for model training). FaunaNote conservatively assumes this 55-day logging period applies.</p>
+      <p>FaunaNote does not intentionally create a permanent server-side photo library or write classifier photos to an application database. Vercel processes the HTTPS request and Google processes the image for the AI result. Google documents that published Gemini models cache customer inputs, outputs, and derived data in project-isolated memory for up to 24 hours by default. Google also documents that prompts flagged as suspicious may be stored securely for abuse investigation for up to 90 days unless the applicable Google Cloud account has an approved abuse-logging opt-out. FaunaNote conservatively assumes these periods apply until a disabled-cache or approved opt-out configuration is verified. Google states that this data is not used to train or fine-tune AI models without the customer's permission or instruction.</p>
 
       <p>A request that has already been processed cannot be recalled, and provider security records may remain under the periods above. FaunaNote selects processors subject to contractual and privacy protections appropriate to their role and requires them to provide protection consistent with this policy. If a processor cannot provide equivalent protection, FaunaNote will stop that processing path.</p>
 
-      <p>Provider references: <a href="https://ai.google.dev/gemini-api/terms">Google Gemini API Terms</a>, <a href="https://ai.google.dev/gemini-api/docs/logs-policy">Google Gemini API Abuse Monitoring</a>, and <a href="https://vercel.com/legal/privacy-policy">Vercel Privacy Policy</a>.</p>
+      <p>Provider references: <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/vertex-ai-zero-data-retention">Google Cloud retention</a>, <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring">Google abuse monitoring</a>, and <a href="https://vercel.com/legal/privacy-policy">Vercel Privacy Policy</a>.</p>
 
       <h2>Species Name Search</h2>
 
@@ -60,7 +60,7 @@
 
       <h2>Third-Party Services And Content</h2>
 
-      <p>FaunaNote uses Apple platform services for distribution, maps, approximate place labels, and local Apple Vision subject lift; Vercel and the Google Gemini API for AI animal identification; Vercel and iNaturalist for species name search; your email provider only when you choose to send a prepared message; and runtime libraries needed to render the app.</p>
+      <p>FaunaNote uses Apple platform services for distribution, maps, approximate place labels, and local Apple Vision subject lift; Vercel and Google Vertex AI for AI animal identification; Vercel and iNaturalist for species name search; your email provider only when you choose to send a prepared message; and runtime libraries needed to render the app.</p>
 
       <p>FaunaNote does not include advertising SDKs, analytics SDKs, or a user-account backend.</p>
 
